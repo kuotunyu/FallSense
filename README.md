@@ -38,8 +38,9 @@ folds；以下為 per-subject mean±std，不是 pooled-window 分數：
 ```powershell
 git clone https://github.com/kuotunyu/FallSense.git
 cd FallSense
-uv python install 3.10
-uv sync --python 3.10 --frozen --extra dev --extra download --extra plot
+# Python 3.11.5 以上，低於 3.14。以下使用 3.11 最新修補版。
+uv python install 3.11
+uv sync --python 3.11 --frozen --extra dev --extra download --extra plot
 uv run python scripts/check_repo_guard.py
 uv run ruff check .
 uv run mypy

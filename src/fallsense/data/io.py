@@ -76,7 +76,7 @@ def read_trial_csv(path: Path, *, verify_filename_ids: bool = True) -> pd.DataFr
             raise ValueError(f"filename IDs {expected} 與資料 IDs {actual} 不一致")
         if any(frame[column].nunique() != 1 for column in ID_COLUMNS):
             raise ValueError(f"{path.name} 的 ID 欄在 trial 內不是常數")
-    return frame.loc[:, CSV_COLUMNS].copy()
+    return frame.loc[:, list(CSV_COLUMNS)].copy()
 
 
 def estimated_sample_rate_hz(frame: pd.DataFrame) -> float:
